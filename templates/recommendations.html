@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendations - Smart Grid Security Monitor{% endblock %}
+
+{% block content %}
+<section class="recommendations-section section-padding">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header" data-aos="fade-up">
+            <div class="page-header-content">
+                <span class="page-badge">
+                    <i class="bi bi-lightbulb"></i> AI Recommendations
+                </span>
+                <h1>Security <span class="text-gradient">Recommendations</span></h1>
+                <p>AI-generated suggestions based on your grid security analysis.</p>
+            </div>
+        </div>
+
+        <!-- Result Summary -->
+        <div class="summary-card mb-5" data-aos="fade-up" data-aos-delay="100" 
+             style="border-left: 5px solid {{ get_risk_color(result.risk_level) }}">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="summary-content">
+                        <div class="summary-header">
+                            <img src="{{ get_risk_icon(result.risk_level) }}" alt="Risk" class="summary-icon">
+                            <div>
+                                <h3>{{ result.prediction }}</h3>
+                                <p>Detected security event from your grid analysis</p>
+                            </div>
+                        </div>
+                        <div class="summary-meta">
+                            <span class="risk-badge-large risk-{{ result.risk_level|lower }}">
+                                <i class="bi bi-shield-{% if result.risk_level == 'High' %}exclamation{% elif result.risk_level == 'Medium' %}check{% else %}fill-check{% endif %}"></i>
+                                {{ result.risk_level }} Risk Level
+                            </span>
+                            <span class="confidence-badge">
+                                <i class="bi bi-bullseye"></i>
+                                {{ result.confidence }}% Confidence
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="summary-actions">
+                        <a href="{{ url_for('prediction') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-repeat"></i> New Analysis
+                        </a>
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-clock-history"></i> View History
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Grid -->
+        <div class="row g-4">
+            <!-- Immediate Actions -->
+            {% if recommendations.immediate_actions %}
+            <div class="col-12" data-aos="fade-up" data-aos-delay="200">
+                <div class="recommendation-section">
+                    <div class="section-header-inline">
+                        <img src="https://img.icons8.com/fluency/48/flash-on.png" alt="Immediate">
+                        <div>
+                            <h3>Immediate Actions</h3>
+                            <p>Critical steps to take right now</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        {% for action in recommendations.immediate_actions %}
+                        <div class="col-lg-4 col-md-6">
+                            <div class="recommendation-card priority-{{ action.priority|lower }}">
+                                <div class="rec-card-header">
+                                    <img src="{{ action.icon }}" alt="{{ action.title }}">
+                                    <span class="priority-badge priority-{{ action.priority|lower }}">
+                                        {{ action.priority }}
+                                    </span>
+                                </div>
+                                <h4>{{ action.title }}</h4>
+                                <p>{{ action.description }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Preventive Measures -->
+            {% if recommendations.preventive_measures %}
+            <div class="col-12" data-aos="fade-up" data-aos-delay="300">
+                <div class="recommendation-section">
+                    <div class="section-header-inline">
+                        <img src="https://img.icons8.com/fluency/48/shield.png" alt="Preventive">
+                        <div>
+                            <h3>Preventive Measures</h3>
+                            <p>Steps to prevent future incidents</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        {% for measure in recommendations.preventive_measures %}
+                        <div class="col-lg-4 col-md-6">
+                            <div class="recommendation-card priority-{{ measure.priority|lower }}">
+                                <div class="rec-card-header">
+                                    <img src="{{ measure.icon }}" alt="{{ measure.title }}">
+                                    <span class="priority-badge priority-{{ measure.priority|lower }}">
+                                        {{ measure.priority }}
+                                    </span>
+                                </div>
+                                <h4>{{ measure.title }}</h4>
+                                <p>{{ measure.description }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Monitoring Suggestions -->
+            {% if recommendations.monitoring_suggestions %}
+            <div class="col-12" data-aos="fade-up" data-aos-delay="400">
+                <div class="recommendation-section">
+                    <div class="section-header-inline">
+                        <img src="https://img.icons8.com/fluency/48/monitor.png" alt="Monitoring">
+                        <div>
+                            <h3>Parameter-Specific Suggestions</h3>
+                            <p>Recommendations based on your input parameters</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        {% for suggestion in recommendations.monitoring_suggestions %}
+                        <div class="col-lg-6">
+                            <div class="suggestion-card">
+                                <div class="suggestion-icon">
+                                    <img src="{{ suggestion.icon }}" alt="{{ suggestion.title }}">
+                                </div>
+                                <div class="suggestion-content">
+                                    <div class="suggestion-header">
+                                        <h4>{{ suggestion.title }}</h4>
+                                        <span class="priority-badge priority-{{ suggestion.priority|lower }}">
+                                            {{ suggestion.priority }}
+                                        </span>
+                                    </div>
+                                    <p>{{ suggestion.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- General Recommendations -->
+            {% if recommendations.general %}
+            <div class="col-12" data-aos="fade-up" data-aos-delay="500">
+                <div class="recommendation-section">
+                    <div class="section-header-inline">
+                        <img src="https://img.icons8.com/fluency/48/checklist.png" alt="General">
+                        <div>
+                            <h3>General Recommendations</h3>
+                            <p>Best practices for grid security</p>
+                        </div>
+                    </div>
+                    
+                    <div class="general-recommendations">
+                        {% for rec in recommendations.general %}
+                        <div class="general-rec-item">
+                            <img src="{{ rec.icon }}" alt="{{ rec.title }}">
+                            <div>
+                                <h5>{{ rec.title }}</h5>
+                                <p>{{ rec.description }}</p>
+                            </div>
+                            <span class="priority-dot priority-{{ rec.priority|lower }}"></span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Input Parameters Summary -->
+        <div class="parameters-summary mt-5" data-aos="fade-up" data-aos-delay="600">
+            <div class="summary-header-inline">
+                <img src="https://img.icons8.com/fluency/48/settings.png" alt="Parameters">
+                <div>
+                    <h3>Analyzed Parameters</h3>
+                    <p>Input values used for this analysis</p>
+                </div>
+            </div>
+            
+            <div class="parameters-grid-summary">
+                {% for key, value in input_data.items() %}
+                <div class="param-summary-item">
+                    <span class="param-key">{{ key.replace('_', ' ').replace('(', ' (') }}</span>
+                    <span class="param-val">{{ value }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="page-actions mt-5" data-aos="fade-up" data-aos-delay="700">
+            <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-arrow-repeat"></i> Run New Analysis
+            </a>
+            <a href="{{ url_for('history') }}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-clock-history"></i> View All History
+            </a>
+            <button onclick="window.print()" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-printer"></i> Print Report
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

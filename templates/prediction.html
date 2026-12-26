@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediction - Smart Grid Security Monitor{% endblock %}
+
+{% block content %}
+<section class="prediction-section section-padding">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header" data-aos="fade-up">
+            <div class="page-header-content">
+                <span class="page-badge">
+                    <i class="bi bi-graph-up-arrow"></i> Security Analysis
+                </span>
+                <h1>Grid Security <span class="text-gradient">Prediction</span></h1>
+                <p>Enter your smart grid parameters to analyze potential security threats and get AI-powered predictions.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Input Form -->
+            <div class="col-lg-7" data-aos="fade-right" data-aos-delay="100">
+                <div class="prediction-card">
+                    <div class="card-header-custom">
+                        <img src="https://img.icons8.com/fluency/48/settings.png" alt="Parameters">
+                        <div>
+                            <h3>Grid Parameters</h3>
+                            <p>Enter the current readings from your smart grid sensors</p>
+                        </div>
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('prediction') }}" id="prediction-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        
+                        <div class="row g-3">
+                            <!-- Time -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="time">
+                                        <img src="https://img.icons8.com/fluency/24/time.png" alt="">
+                                        Time (s)
+                                    </label>
+                                    <input type="number" step="0.01" class="form-control" id="time" name="time" 
+                                           value="{{ input_data['Time(s)'] if input_data else '0' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Voltage -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="voltage">
+                                        <img src="https://img.icons8.com/fluency/24/voltage.png" alt="">
+                                        Voltage (V)
+                                    </label>
+                                    <input type="number" step="0.01" class="form-control" id="voltage" name="voltage" 
+                                           value="{{ input_data['Voltage(V)'] if input_data else '230' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Current -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="current">
+                                        <img src="https://img.icons8.com/fluency/24/electrical.png" alt="">
+                                        Current (A)
+                                    </label>
+                                    <input type="number" step="0.01" class="form-control" id="current" name="current" 
+                                           value="{{ input_data['Current(A)'] if input_data else '5' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Active Power -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="active_power">
+                                        <img src="https://img.icons8.com/fluency/24/lightning-bolt.png" alt="">
+                                        Active Power (kW)
+                                    </label>
+                                    <input type="number" step="0.01" class="form-control" id="active_power" name="active_power" 
+                                           value="{{ input_data['Active_Power(kW)'] if input_data else '1.0' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Reactive Power -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="reactive_power">
+                                        <img src="https://img.icons8.com/fluency/24/electromagnetic.png" alt="">
+                                        Reactive Power (kVAR)
+                                    </label>
+                                    <input type="number" step="0.01" class="form-control" id="reactive_power" name="reactive_power" 
+                                           value="{{ input_data['Reactive_Power(kVAR)'] if input_data else '0.3' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Power Factor -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="power_factor">
+                                        <img src="https://img.icons8.com/fluency/24/speedometer.png" alt="">
+                                        Power Factor
+                                    </label>
+                                    <input type="number" step="0.001" min="0" max="1" class="form-control" id="power_factor" name="power_factor" 
+                                           value="{{ input_data['Power_Factor'] if input_data else '0.95' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Frequency -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="frequency">
+                                        <img src="https://img.icons8.com/fluency/24/sine.png" alt="">
+                                        Frequency (Hz)
+                                    </label>
+                                    <input type="number" step="0.001" class="form-control" id="frequency" name="frequency" 
+                                           value="{{ input_data['Frequency(Hz)'] if input_data else '50' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Breaker Status -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="breaker_status">
+                                        <img src="https://img.icons8.com/fluency/24/circuit.png" alt="">
+                                        Breaker Status
+                                    </label>
+                                    <select class="form-control" id="breaker_status" name="breaker_status" required>
+                                        <option value="1" {% if input_data and input_data['Breaker_Status'] == 1 %}selected{% endif %}>Closed (1)</option>
+                                        <option value="0" {% if input_data and input_data['Breaker_Status'] == 0 %}selected{% endif %}>Open (0)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Relay Status -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="relay_status">
+                                        <img src="https://img.icons8.com/fluency/24/switch-on.png" alt="">
+                                        Relay Status
+                                    </label>
+                                    <select class="form-control" id="relay_status" name="relay_status" required>
+                                        <option value="1" {% if input_data and input_data['Relay_Status'] == 1 %}selected{% endif %}>Active (1)</option>
+                                        <option value="0" {% if input_data and input_data['Relay_Status'] == 0 %}selected{% endif %}>Inactive (0)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Tap Position -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="tap_position">
+                                        <img src="https://img.icons8.com/fluency/24/slider.png" alt="">
+                                        Tap Position
+                                    </label>
+                                    <input type="number" min="0" max="10" class="form-control" id="tap_position" name="tap_position" 
+                                           value="{{ input_data['Tap_Position'] if input_data else '2' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Temperature -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="temperature">
+                                        <img src="https://img.icons8.com/fluency/24/temperature.png" alt="">
+                                        Temperature (°C)
+                                    </label>
+                                    <input type="number" step="0.1" class="form-control" id="temperature" name="temperature" 
+                                           value="{{ input_data['Temperature(°C)'] if input_data else '45' }}" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Harmonic Distortion -->
+                            <div class="col-md-6">
+                                <div class="input-group-custom">
+                                    <label for="harmonic_distortion">
+                                        <img src="https://img.icons8.com/fluency/24/audio-wave.png" alt="">
+                                        Harmonic Distortion (%)
+                                    </label>
+                                    <input type="number" step="0.01" min="0" class="form-control" id="harmonic_distortion" name="harmonic_distortion" 
+                                           value="{{ input_data['Harmonic_Distortion(%)'] if input_data else '1.5' }}" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-cpu"></i> Analyze Grid Security
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Results Panel -->
+            <div class="col-lg-5" data-aos="fade-left" data-aos-delay="200">
+                {% if result %}
+                <div class="result-card animate-in">
+                    <div class="result-header">
+                        <img src="{{ get_risk_icon(result.risk_level) }}" alt="Risk Level" class="result-icon">
+                        <div>
+                            <h3>Analysis Result</h3>
+                            <p>AI-powered security assessment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="result-body">
+                        <!-- Prediction Result -->
+                        <div class="result-main">
+                            <div class="prediction-label">Detected Event</div>
+                            <div class="prediction-value">{{ result.prediction }}</div>
+                        </div>
+                        
+                        <!-- Risk Level Badge -->
+                        <div class="risk-badge risk-{{ result.risk_level|lower }}">
+                            <i class="bi bi-shield-{% if result.risk_level == 'High' %}exclamation{% elif result.risk_level == 'Medium' %}check{% else %}fill-check{% endif %}"></i>
+                            {{ result.risk_level }} Risk
+                        </div>
+                        
+                        <!-- Confidence Score -->
+                        <div class="confidence-section">
+                            <div class="confidence-header">
+                                <span>Confidence Score</span>
+                                <span class="confidence-value">{{ result.confidence }}%</span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: {{ result.confidence }}%; background: {{ get_risk_color(result.risk_level) }}"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Probability Distribution -->
+                        <div class="probability-section">
+                            <h4>Probability Distribution</h4>
+                            <div class="probability-chart">
+                                <canvas id="probabilityChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="result-actions">
+                            <a href="{{ url_for('recommendations') }}" class="btn btn-success btn-lg w-100">
+                                <i class="bi bi-lightbulb"></i> View Recommendations
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="placeholder-card">
+                    <div class="placeholder-content">
+                        <img src="https://img.icons8.com/fluency/120/search-in-cloud.png" alt="Waiting">
+                        <h3>Awaiting Analysis</h3>
+                        <p>Enter your grid parameters and click "Analyze Grid Security" to get AI-powered predictions and recommendations.</p>
+                        
+                        <div class="placeholder-features">
+                            <div class="placeholder-feature">
+                                <img src="https://img.icons8.com/fluency/32/flash-on.png" alt="">
+                                <span>Instant Results</span>
+                            </div>
+                            <div class="placeholder-feature">
+                                <img src="https://img.icons8.com/fluency/32/accuracy.png" alt="">
+                                <span>High Accuracy</span>
+                            </div>
+                            <div class="placeholder-feature">
+                                <img src="https://img.icons8.com/fluency/32/idea.png" alt="">
+                                <span>Smart Tips</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% if result %}
+<script>
+    // Probability Distribution Chart
+    const ctx = document.getElementById('probabilityChart').getContext('2d');
+    const probabilities = {{ result.probabilities | tojson }};
+    
+    // Sort by probability and take top 5
+    const sortedProbs = Object.entries(probabilities)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+    
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: sortedProbs.map(([label]) => label),
+            datasets: [{
+                data: sortedProbs.map(([, value]) => value),
+                backgroundColor: [
+                    '#667eea',
+                    '#764ba2',
+                    '#f093fb',
+                    '#f5576c',
+                    '#4facfe'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 15,
+                        usePointStyle: true,
+                        font: {
+                            size: 11
+                        }
+                    }
+                }
+            },
+            cutout: '65%'
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

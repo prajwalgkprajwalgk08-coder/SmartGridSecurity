@@ -1,0 +1,346 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Smart Grid Security Monitor{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-particles" id="particles"></div>
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                <div class="hero-badge">
+                    <img src="https://img.icons8.com/fluency/24/verified-badge.png" alt="Verified">
+                    <span>AI-Powered Security</span>
+                </div>
+                <h1 class="hero-title">
+                    Smart Grid <span class="text-gradient">Security</span> Monitoring System
+                </h1>
+                <p class="hero-description">
+                    Protect your critical energy infrastructure with our advanced AI-powered security monitoring system. 
+                    Real-time threat detection, predictive analytics, and intelligent recommendations for optimal grid health.
+                </p>
+                <div class="hero-buttons">
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-graph-up-arrow"></i> Start Analysis
+                    </a>
+                    <a href="{{ url_for('history') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-clock-history"></i> View History
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-rocket-takeoff"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="99.9">0</span>%
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="24">0</span>/7
+                        <span class="stat-label">Monitoring</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="100">0</span>K+
+                        <span class="stat-label">Analyses</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <img src="https://img.icons8.com/fluency/400/electrical-sensor.png" alt="Smart Grid" class="main-image">
+                        <div class="floating-card card-1">
+                            <img src="https://img.icons8.com/fluency/48/security-checked.png" alt="Security">
+                            <span>Protected</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <img src="https://img.icons8.com/fluency/48/combo-chart.png" alt="Analytics">
+                            <span>Real-time</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <img src="https://img.icons8.com/fluency/48/artificial-intelligence.png" alt="AI">
+                            <span>AI Powered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-wave">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+    </div>
+</section>
+
+<!-- About Smart Grid Section -->
+<section class="about-section section-padding" id="about">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">About Smart Grids</span>
+            <h2 class="section-title">Understanding <span class="text-gradient">Smart Grid</span> Technology</h2>
+            <p class="section-description">
+                Smart grids represent the next generation of electrical grid infrastructure, 
+                combining traditional power systems with digital technology for enhanced efficiency and security.
+            </p>
+        </div>
+        
+        <div class="row g-4 mt-5">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <img src="https://img.icons8.com/fluency/64/electrical.png" alt="Electrical">
+                    </div>
+                    <h3>What is a Smart Grid?</h3>
+                    <p>
+                        A smart grid is an electricity network that uses digital technology to monitor and manage 
+                        the transport of electricity from all generation sources to meet varying electricity demands. 
+                        It coordinates the needs and capabilities of all generators, grid operators, end-users, 
+                        and electricity market stakeholders.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <img src="https://img.icons8.com/fluency/64/cyber-security.png" alt="Security">
+                    </div>
+                    <h3>Security Challenges</h3>
+                    <p>
+                        Smart grids face various security threats including cyber attacks, data manipulation, 
+                        unauthorized access, and physical tampering. These threats can lead to power outages, 
+                        equipment damage, financial losses, and even safety hazards. Robust security monitoring 
+                        is essential for protecting critical infrastructure.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <img src="https://img.icons8.com/fluency/64/artificial-intelligence.png" alt="AI">
+                    </div>
+                    <h3>AI-Powered Protection</h3>
+                    <p>
+                        Our system uses advanced machine learning algorithms to analyze grid parameters in real-time, 
+                        detect anomalies, and predict potential security threats before they cause damage. 
+                        The AI model is trained on extensive datasets to recognize patterns indicative of 
+                        various attack types and system faults.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">Features</span>
+            <h2 class="section-title">Comprehensive <span class="text-gradient">Security</span> Features</h2>
+            <p class="section-description">
+                Our platform offers a complete suite of tools for monitoring, analyzing, and protecting your smart grid infrastructure.
+            </p>
+        </div>
+        
+        <div class="row g-4 mt-5">
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/80/combo-chart.png" alt="Real-time Monitoring">
+                    </div>
+                    <h4>Real-time Analysis</h4>
+                    <p>Instant analysis of grid parameters with immediate threat detection and alerts.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/80/brain.png" alt="AI Prediction">
+                    </div>
+                    <h4>AI Prediction</h4>
+                    <p>Machine learning models trained on extensive datasets for accurate threat prediction.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/80/idea.png" alt="Smart Recommendations">
+                    </div>
+                    <h4>Smart Recommendations</h4>
+                    <p>Intelligent suggestions for threat mitigation and system optimization.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://img.icons8.com/fluency/80/time-machine.png" alt="History Tracking">
+                    </div>
+                    <h4>History Tracking</h4>
+                    <p>Complete history of all analyses with detailed reports and trend analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Parameters Section -->
+<section class="parameters-section section-padding">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">Analysis Parameters</span>
+            <h2 class="section-title">Grid Parameters We <span class="text-gradient">Monitor</span></h2>
+            <p class="section-description">
+                Our system analyzes 12 critical parameters to provide comprehensive security assessment.
+            </p>
+        </div>
+        
+        <div class="row g-4 mt-5">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/voltage.png" alt="Voltage">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Voltage (V)</h5>
+                        <p>Monitors voltage levels for sags, swells, and anomalies.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/electrical.png" alt="Current">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Current (A)</h5>
+                        <p>Tracks current flow to detect overloads and faults.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/lightning-bolt.png" alt="Active Power">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Active Power (kW)</h5>
+                        <p>Measures real power consumption and generation.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/electromagnetic.png" alt="Reactive Power">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Reactive Power (kVAR)</h5>
+                        <p>Monitors reactive power for power quality analysis.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/speedometer.png" alt="Power Factor">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Power Factor</h5>
+                        <p>Evaluates system efficiency and power quality.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/sine.png" alt="Frequency">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Frequency (Hz)</h5>
+                        <p>Monitors grid frequency for stability assessment.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/circuit.png" alt="Breaker Status">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Breaker Status</h5>
+                        <p>Tracks circuit breaker states for fault detection.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/switch-on.png" alt="Relay Status">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Relay Status</h5>
+                        <p>Monitors protective relay operations.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <img src="https://img.icons8.com/fluency/48/temperature.png" alt="Temperature">
+                    </div>
+                    <div class="parameter-info">
+                        <h5>Temperature (°C)</h5>
+                        <p>Tracks equipment temperature for thermal protection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2>Ready to Secure Your Smart Grid?</h2>
+                    <p>Start monitoring your grid infrastructure with our AI-powered security system today.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('prediction') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-graph-up-arrow"></i> Analyze Now
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-rocket-takeoff"></i> Get Started Free
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
